@@ -45,9 +45,50 @@ public class Solver : ISolver
 
     public int SolveOne()
     {
-        var waypoints = Input[0].ToCharArray();
+        var waypoints = Input[0].ToCharArray().ToList();
+        const char startPosition = 'r';
+        return CalcTotalDistance(waypoints, startPosition);
+    }
+
+    public int SolveTwo()
+    {
+        var waypoints = Input[0].ToCharArray().ToList();
+        var newOrder = new List<char>();
+        const char startPosition = 'r';
+        var currentPosition = startPosition;
+
+        while (waypoints.Count > 0)
+        {
+            foreach (var waypoint in waypoints.ToList().Where(waypoint => currentPosition == waypoint))
+            {
+                newOrder.Add(waypoint);
+                currentPosition = waypoint;
+                waypoints.Remove(waypoint);
+            }
+
+            var uniques = waypoints.Distinct().ToList();
+            var nextPosition = currentPosition;
+            var highestDist = 0;
+            foreach (var uniqueWaypoint in uniques)
+            {
+                var distance = _waypointMatrix[_waypointMatrixPos[currentPosition]][_waypointMatrixPos[uniqueWaypoint]];
+
+                if (distance > highestDist)
+                {
+                    highestDist = distance;
+                    nextPosition = uniqueWaypoint;
+                }
+            }
+
+            currentPosition = nextPosition;
+        }
+
+        return CalcTotalDistance(newOrder, startPosition);
+    }
+
+    private int CalcTotalDistance(List<char> waypoints, char currentPosition)
+    {
         var totalDistance = 0;
-        var currentPosition = 'r';
 
         foreach (var waypoint in waypoints)
         {
@@ -57,10 +98,5 @@ public class Solver : ISolver
         }
 
         return totalDistance;
-    }
-
-    public int SolveTwo()
-    {
-        throw new NotImplementedException();
     }
 }
