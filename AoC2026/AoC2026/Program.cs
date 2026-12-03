@@ -7,6 +7,7 @@ var solvers = new Dictionary<int, Func<ISolver>>
 {
     { 1, () => new AoC2026.Day01.Solver(new InputReader("01").ReadFile()) },
     { 2, () => new AoC2026.Day02.Solver(new InputReader("02").ReadFile()) },
+    { 3, () => new AoC2026.Day03.Solver(new InputReader("03").ReadFile()) },
 };
 
 foreach (var day in solvers.Keys)

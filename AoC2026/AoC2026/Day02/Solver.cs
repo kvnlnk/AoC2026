@@ -46,7 +46,7 @@ public class Solver : ISolver
     public int SolveOne()
     {
         var waypoints = Input[0].ToCharArray().ToList();
-        const char startPosition = 'r';
+        const char startPosition = 'r'; 
         return CalcTotalDistance(waypoints, startPosition);
     }
 
